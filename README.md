@@ -59,3 +59,17 @@ Assignment No.5
 
 4. If you refresh the page, does the button go back to "Add to favorites"? Why?
     -Yes, it goes back to "Add to favorites." The isFavorite state is stored only in the browser's memory, so a refresh resets it to false, and nothing is saved to localStorage or a database.
+
+
+PERFORMANCE TASK
+
+Performance Task - Searchable Projects Page
+
+1. Which of your files are Client Components, and why?
+   - `app/projects/project-search.tsx` and `app/projects/[slug]/favorite-button.tsx` have "use client". The search box needs useState and an onChange handler, and the favorite button needs useState and an onClick, and those only work in the browser. (`app/projects/error.tsx` also has it because of its Retry button.)
+
+2. Why is your `/projects` page not a Client Component?
+   - It only reads the project data and shows it, so it does not need state or click handlers. Keeping it on the server sends less JavaScript to the browser.
+
+3. How does the list get from the server page to the search box?
+   - The server page imports `projects` and passes it as a prop: `<ProjectSearch projects={projects} />`. The search box then filters that list using its own state.
